@@ -53,8 +53,8 @@ static function X2GrenadeLauncherTemplate CreateHeavyGrenadeLauncherMG()
 	Template.InventorySlot = eInvSlot_SecondaryWeapon;
 	Template.StowedLocation = eSlot_LeftBack;
 	Template.Abilities.AddItem('LaunchGrenade');
-	Template.IncreaseGrenadeRange = 12; // Twice the magnetic launcher bonus.
-	Template.IncreaseGrenadeRadius = 0;
+	Template.IncreaseGrenadeRange = 14; // Twice the magnetic launcher bonus.
+	Template.IncreaseGrenadeRadius = 2;
 	Template.GameArchetype = "WP_GrenadeLauncher_MG.WP_GrenadeLauncher_MG";
 	Template.BaseItem = 'HeavyGrenadeLauncher_CV';
 	Template.CreatorTemplateName = 'GrenadeLauncher_MG_Schematic';
