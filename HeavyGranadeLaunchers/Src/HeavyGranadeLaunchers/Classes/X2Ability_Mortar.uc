@@ -28,7 +28,7 @@ static function X2AbilityTemplate CreateMortarMobilityPenalty()
 	local X2Effect_PersistentStatChange MobilityPenalty;
 
 	`CREATE_X2ABILITY_TEMPLATE(Template, 'MortarMobilityPenalty');
-	Template.IconImage = "img:///UILibrary_PerkIcons.UIPerk_grenade_frag";
+	Template.IconImage = "img:///Underbarrel.UI.Fire_UBGL";
 	Template.AbilitySourceName = 'eAbilitySource_Item';
 	Template.eAbilityIconBehaviorHUD = eAbilityIconBehavior_NeverShow;
 	Template.Hostility = eHostility_Neutral;
@@ -58,7 +58,7 @@ static function X2AbilityTemplate CreateFireMortar(name TemplateName, WeaponDama
 
 	`CREATE_X2ABILITY_TEMPLATE(Template, TemplateName);
 
-	Template.IconImage = "img:///UILibrary_PerkIcons.UIPerk_grenade_frag";
+	Template.IconImage = "img:///Underbarrel.UI.Fire_UBGL";
 	Template.ShotHUDPriority = class'UIUtilities_Tactical'.const.STANDARD_GRENADE_PRIORITY;
 	Template.eAbilityIconBehaviorHUD = eAbilityIconBehavior_AlwaysShow;
 	Template.AbilitySourceName = 'eAbilitySource_Item';
