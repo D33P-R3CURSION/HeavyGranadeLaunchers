@@ -4,8 +4,8 @@ static function array<X2DataTemplate> CreateTemplates()
 {
 	local array<X2DataTemplate> Templates;
 
-	Templates.AddItem(CreateFireMortar('Fire_Mortar_CV', class'X2Item_DefaultGrenades'.default.FRAGGRENADE_BASEDAMAGE, 5, 25, class'X2Item_DefaultGrenades'.default.FRAGGRENADE_IENVIRONMENTDAMAGE));
-	Templates.AddItem(CreateFireMortar('Fire_Mortar_MG', class'X2Item_DefaultGrenades'.default.FRAGGRENADE_BASEDAMAGE, 6, 30, class'X2Item_DefaultGrenades'.default.FRAGGRENADE_IENVIRONMENTDAMAGE));
+	Templates.AddItem(CreateFireMortar('Fire_Mortar_CV', class'X2Item_DefaultGrenades'.default.FRAGGRENADE_BASEDAMAGE, 5, 30, class'X2Item_DefaultGrenades'.default.FRAGGRENADE_IENVIRONMENTDAMAGE));
+	Templates.AddItem(CreateFireMortar('Fire_Mortar_MG', class'X2Item_DefaultGrenades'.default.FRAGGRENADE_BASEDAMAGE, 6, 34, class'X2Item_DefaultGrenades'.default.FRAGGRENADE_IENVIRONMENTDAMAGE));
 	Templates.AddItem(CreateMortarReload());
 
 	return Templates;

@@ -27,6 +27,7 @@
     <Content Include="Config\XComGame.ini" />
     <Content Include="Config\XComGameData.ini" />
     <Content Include="Config\XComClassData.ini" />
+    <Content Include="Config\XComScatter.ini" />
     <Content Include="Localization\XComGame.int" />
     <Content Include="Src\HeavyGranadeLaunchers\Classes\X2AbilityCost_HeavyGrenadeLauncher.uc">
       <SubType>Content</SubType>
