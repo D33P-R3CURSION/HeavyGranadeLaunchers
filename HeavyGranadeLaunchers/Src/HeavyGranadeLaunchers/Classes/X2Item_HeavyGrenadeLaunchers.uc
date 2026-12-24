@@ -91,7 +91,7 @@ static function X2GrenadeLauncherTemplate CreateMortarCV()
 	Template.StartingItem = true;
 	Template.CanBeBuilt = false;
 	Template.bInfiniteItem = true;
-	Template.SetUIStatMarkup(class'XLocalizedData'.default.RangeLabel, , 16);
+	Template.SetUIStatMarkup(class'XLocalizedData'.default.RangeLabel, , class'X2Ability_Mortar'.default.MORTAR_CV_RANGE);
 
 	return Template;
 }
@@ -119,7 +119,7 @@ static function X2GrenadeLauncherTemplate CreateMortarMG()
 	Template.BaseItem = 'Mortar_CV';
 	Template.CanBeBuilt = false;
 	Template.bInfiniteItem = true;
-	Template.SetUIStatMarkup(class'XLocalizedData'.default.RangeLabel, , 18);
+	Template.SetUIStatMarkup(class'XLocalizedData'.default.RangeLabel, , class'X2Ability_Mortar'.default.MORTAR_MG_RANGE);
 
 	return Template;
 }

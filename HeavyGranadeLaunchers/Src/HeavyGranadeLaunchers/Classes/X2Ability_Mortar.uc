@@ -1,17 +1,27 @@
-class X2Ability_Mortar extends X2Ability;
+class X2Ability_Mortar extends X2Ability config(Mortar);
+
+var config WeaponDamageValue MORTAR_CV_DAMAGE;
+var config float MORTAR_CV_RADIUS;
+var config int MORTAR_CV_RANGE;
+var config int MORTAR_CV_ENVIRONMENT_DAMAGE;
+
+var config WeaponDamageValue MORTAR_MG_DAMAGE;
+var config float MORTAR_MG_RADIUS;
+var config int MORTAR_MG_RANGE;
+var config int MORTAR_MG_ENVIRONMENT_DAMAGE;
 
 static function array<X2DataTemplate> CreateTemplates()
 {
 	local array<X2DataTemplate> Templates;
 
-	Templates.AddItem(CreateFireMortar('Fire_Mortar_CV', class'X2Item_DefaultGrenades'.default.FRAGGRENADE_BASEDAMAGE, 5, 30, class'X2Item_DefaultGrenades'.default.FRAGGRENADE_IENVIRONMENTDAMAGE));
-	Templates.AddItem(CreateFireMortar('Fire_Mortar_MG', class'X2Item_DefaultGrenades'.default.FRAGGRENADE_BASEDAMAGE, 6, 34, class'X2Item_DefaultGrenades'.default.FRAGGRENADE_IENVIRONMENTDAMAGE));
+	Templates.AddItem(CreateFireMortar('Fire_Mortar_CV', default.MORTAR_CV_DAMAGE, default.MORTAR_CV_RADIUS, default.MORTAR_CV_RANGE, default.MORTAR_CV_ENVIRONMENT_DAMAGE));
+	Templates.AddItem(CreateFireMortar('Fire_Mortar_MG', default.MORTAR_MG_DAMAGE, default.MORTAR_MG_RADIUS, default.MORTAR_MG_RANGE, default.MORTAR_MG_ENVIRONMENT_DAMAGE));
 	Templates.AddItem(CreateMortarReload());
 
 	return Templates;
 }
 
-static function X2AbilityTemplate CreateFireMortar(name TemplateName, WeaponDamageValue DamageValue, int Radius, int Range, int EnvironmentDamage)
+static function X2AbilityTemplate CreateFireMortar(name TemplateName, WeaponDamageValue DamageValue, float Radius, int Range, int EnvironmentDamage)
 {
 	local X2AbilityTemplate Template;
 	local X2AbilityCost_ActionPoints ActionPointCost;
