@@ -124,14 +124,14 @@ static function X2GrenadeLauncherTemplate CreateMortarMG()
 	return Template;
 }
 
-static function X2GrenadeTemplate CreateMortarShells()
+static function X2WeaponTemplate CreateMortarShells()
 {
-	local X2GrenadeTemplate Template;
+	local X2WeaponTemplate Template;
 
-	`CREATE_X2TEMPLATE(class'X2GrenadeTemplate', Template, 'MortarShells');
+	`CREATE_X2TEMPLATE(class'X2WeaponTemplate', Template, 'MortarShells');
 
 	Template.ItemCat = 'utility';
-	Template.WeaponCat = 'grenade';
+	Template.WeaponCat = 'mortar_shells';
 	Template.InventorySlot = eInvSlot_Utility;
 	Template.strImage = "img:///Underbarrel.UI.Extra_UBGL_Ammo_Conv";
 	Template.EquipSound = "StrategyUI_Grenade_Equip";
