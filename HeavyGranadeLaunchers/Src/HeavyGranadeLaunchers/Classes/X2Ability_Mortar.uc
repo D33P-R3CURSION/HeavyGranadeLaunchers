@@ -17,8 +17,32 @@ static function array<X2DataTemplate> CreateTemplates()
 	Templates.AddItem(CreateFireMortar('Fire_Mortar_CV', default.MORTAR_CV_DAMAGE, default.MORTAR_CV_RADIUS, default.MORTAR_CV_RANGE, default.MORTAR_CV_ENVIRONMENT_DAMAGE));
 	Templates.AddItem(CreateFireMortar('Fire_Mortar_MG', default.MORTAR_MG_DAMAGE, default.MORTAR_MG_RADIUS, default.MORTAR_MG_RANGE, default.MORTAR_MG_ENVIRONMENT_DAMAGE));
 	Templates.AddItem(CreateMortarReload());
+	Templates.AddItem(CreateMortarMobilityPenalty());
 
 	return Templates;
+}
+
+static function X2AbilityTemplate CreateMortarMobilityPenalty()
+{
+	local X2AbilityTemplate Template;
+	local X2Effect_PersistentStatChange MobilityPenalty;
+
+	`CREATE_X2ABILITY_TEMPLATE(Template, 'MortarMobilityPenalty');
+	Template.IconImage = "img:///UILibrary_PerkIcons.UIPerk_grenade_frag";
+	Template.AbilitySourceName = 'eAbilitySource_Item';
+	Template.eAbilityIconBehaviorHUD = eAbilityIconBehavior_NeverShow;
+	Template.Hostility = eHostility_Neutral;
+	Template.AbilityToHitCalc = default.DeadEye;
+	Template.AbilityTargetStyle = default.SelfTarget;
+	Template.AbilityTriggers.AddItem(default.UnitPostBeginPlayTrigger);
+
+	MobilityPenalty = new class'X2Effect_PersistentStatChange';
+	MobilityPenalty.EffectName = 'MortarMobilityPenaltyEffect';
+	MobilityPenalty.AddPersistentStatChange(eStat_Mobility, -2.0);
+	MobilityPenalty.BuildPersistentEffect(1, true, true, true);
+	Template.AddTargetEffect(MobilityPenalty);
+	Template.BuildNewGameStateFn = TypicalAbility_BuildGameState;
+	return Template;
 }
 
 static function X2AbilityTemplate CreateFireMortar(name TemplateName, WeaponDamageValue DamageValue, float Radius, int Range, int EnvironmentDamage)

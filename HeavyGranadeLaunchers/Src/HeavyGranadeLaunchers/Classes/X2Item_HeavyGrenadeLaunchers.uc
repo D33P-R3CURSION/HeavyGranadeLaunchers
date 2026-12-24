@@ -99,6 +99,7 @@ static function X2GrenadeLauncherTemplate CreateMortarCV()
 	Template.InventorySlot = eInvSlot_SecondaryWeapon;
 	Template.StowedLocation = eSlot_LeftBack;
 	Template.Abilities.AddItem('Fire_Mortar_CV');
+	Template.Abilities.AddItem('MortarMobilityPenalty');
 	Template.IncreaseGrenadeRange = 0;
 	Template.IncreaseGrenadeRadius = 0;
 	Template.GameArchetype = "WP_GrenadeLauncher_CV.WP_GrenadeLauncher_CV";
@@ -126,6 +127,7 @@ static function X2GrenadeLauncherTemplate CreateMortarMG()
 	Template.InventorySlot = eInvSlot_SecondaryWeapon;
 	Template.StowedLocation = eSlot_LeftBack;
 	Template.Abilities.AddItem('Fire_Mortar_MG');
+	Template.Abilities.AddItem('MortarMobilityPenalty');
 	Template.IncreaseGrenadeRange = 0;
 	Template.IncreaseGrenadeRadius = 0;
 	Template.GameArchetype = "WP_GrenadeLauncher_MG.WP_GrenadeLauncher_MG";
