@@ -10,7 +10,7 @@
 
 class X2DownloadableContentInfo_HeavyGranadeLaunchers extends X2DownloadableContentInfo;
 
-const MOD_VERSION = "0.9";
+const MOD_VERSION = "0.10";
 
 /// <summary>
 /// This method is run if the player loads a saved game that was created prior to this DLC / Mod being installed, and allows the 

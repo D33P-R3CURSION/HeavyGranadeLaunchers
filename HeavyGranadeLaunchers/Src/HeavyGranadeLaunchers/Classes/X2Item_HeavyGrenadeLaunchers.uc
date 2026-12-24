@@ -1,4 +1,14 @@
-class X2Item_HeavyGrenadeLaunchers extends X2Item;
+class X2Item_HeavyGrenadeLaunchers extends X2Item config(HeavyLaunchers);
+
+var config int HEAVY_CV_DAMAGE_BONUS;
+var config int HEAVY_CV_RANGE_BONUS;
+var config int HEAVY_CV_RADIUS_BONUS;
+var config int HEAVY_CV_ENVIRONMENT_DAMAGE;
+
+var config int HEAVY_MG_DAMAGE_BONUS;
+var config int HEAVY_MG_RANGE_BONUS;
+var config int HEAVY_MG_RADIUS_BONUS;
+var config int HEAVY_MG_ENVIRONMENT_DAMAGE;
 
 static function array<X2DataTemplate> CreateTemplates()
 {
@@ -22,20 +32,22 @@ static function X2GrenadeLauncherTemplate CreateHeavyGrenadeLauncherCV()
 	Template.strImage = "img:///UILibrary_Common.ConvSecondaryWeapons.ConvGrenade";
 	Template.EquipSound = "Secondary_Weapon_Equip_Conventional";
 	Template.iSoundRange = 30;
-	Template.iEnvironmentDamage = 10;
+	Template.iEnvironmentDamage = default.HEAVY_CV_ENVIRONMENT_DAMAGE;
 	Template.TradingPostValue = 10;
 	Template.iClipSize = 1;
 	Template.Tier = 0;
 	Template.InventorySlot = eInvSlot_SecondaryWeapon;
 	Template.StowedLocation = eSlot_LeftBack;
 	Template.Abilities.AddItem('LaunchGrenade');
-	Template.IncreaseGrenadeRange = 10; // Twice the conventional launcher bonus.
-	Template.IncreaseGrenadeRadius = 1;
+	if (default.HEAVY_CV_DAMAGE_BONUS != 0)
+		Template.Abilities.AddItem('HeavyLauncherCVDamageBonus');
+	Template.IncreaseGrenadeRange = default.HEAVY_CV_RANGE_BONUS;
+	Template.IncreaseGrenadeRadius = default.HEAVY_CV_RADIUS_BONUS;
 	Template.GameArchetype = "WP_GrenadeLauncher_CV.WP_GrenadeLauncher_CV";
 	Template.StartingItem = true;
 	Template.CanBeBuilt = false;
 	Template.bInfiniteItem = true;
-	Template.SetUIStatMarkup(class'XLocalizedData'.default.GrenadeRangeBonusLabel, , 8);
+	Template.SetUIStatMarkup(class'XLocalizedData'.default.GrenadeRangeBonusLabel, , default.HEAVY_CV_RANGE_BONUS);
 
 	return Template;
 }
@@ -49,22 +61,24 @@ static function X2GrenadeLauncherTemplate CreateHeavyGrenadeLauncherMG()
 	Template.strImage = "img:///UILibrary_Common.MagSecondaryWeapons.MagLauncher";
 	Template.EquipSound = "Secondary_Weapon_Equip_Magnetic";
 	Template.iSoundRange = 30;
-	Template.iEnvironmentDamage = 20;
+	Template.iEnvironmentDamage = default.HEAVY_MG_ENVIRONMENT_DAMAGE;
 	Template.TradingPostValue = 14;
 	Template.iClipSize = 1;
 	Template.Tier = 2;
 	Template.InventorySlot = eInvSlot_SecondaryWeapon;
 	Template.StowedLocation = eSlot_LeftBack;
 	Template.Abilities.AddItem('LaunchGrenade');
-	Template.IncreaseGrenadeRange = 14; // Twice the magnetic launcher bonus.
-	Template.IncreaseGrenadeRadius = 2;
+	if (default.HEAVY_MG_DAMAGE_BONUS != 0)
+		Template.Abilities.AddItem('HeavyLauncherMGDamageBonus');
+	Template.IncreaseGrenadeRange = default.HEAVY_MG_RANGE_BONUS;
+	Template.IncreaseGrenadeRadius = default.HEAVY_MG_RADIUS_BONUS;
 	Template.GameArchetype = "WP_GrenadeLauncher_MG.WP_GrenadeLauncher_MG";
 	Template.BaseItem = 'HeavyGrenadeLauncher_CV';
 	Template.CreatorTemplateName = 'GrenadeLauncher_MG_Schematic';
 	Template.StartingItem = false;
 	Template.CanBeBuilt = false;
 	Template.bInfiniteItem = true;
-	Template.SetUIStatMarkup(class'XLocalizedData'.default.GrenadeRangeBonusLabel, , 12);
+	Template.SetUIStatMarkup(class'XLocalizedData'.default.GrenadeRangeBonusLabel, , default.HEAVY_MG_RANGE_BONUS);
 
 	return Template;
 }
