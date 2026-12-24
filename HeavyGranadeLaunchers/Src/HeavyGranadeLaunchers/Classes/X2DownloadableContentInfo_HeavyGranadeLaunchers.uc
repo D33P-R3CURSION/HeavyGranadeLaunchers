@@ -10,7 +10,7 @@
 
 class X2DownloadableContentInfo_HeavyGranadeLaunchers extends X2DownloadableContentInfo;
 
-const MOD_VERSION = "0.4";
+const MOD_VERSION = "0.7";
 
 /// <summary>
 /// This method is run if the player loads a saved game that was created prior to this DLC / Mod being installed, and allows the 
@@ -29,6 +29,8 @@ static event InstallNewCampaign(XComGameState StartState)
 static event OnLoadedSavedGameToStrategy()
 {
 	EnsureHeavyLauncherInHQ('HeavyGrenadeLauncher_CV');
+	EnsureHeavyLauncherInHQ('Mortar_CV');
+	EnsureHeavyLauncherInHQ('MortarShells');
 }
 
 static function EnsureHeavyLauncherInHQ(name TemplateName)

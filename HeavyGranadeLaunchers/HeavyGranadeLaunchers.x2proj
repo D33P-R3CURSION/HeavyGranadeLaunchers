@@ -31,6 +31,15 @@
     <Content Include="Src\HeavyGranadeLaunchers\Classes\X2AbilityCost_HeavyGrenadeLauncher.uc">
       <SubType>Content</SubType>
     </Content>
+    <Content Include="Src\HeavyGranadeLaunchers\Classes\X2Ability_Mortar.uc">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Src\HeavyGranadeLaunchers\Classes\X2Condition_MortarReload.uc">
+      <SubType>Content</SubType>
+    </Content>
+    <Content Include="Src\HeavyGranadeLaunchers\Classes\X2Effect_ReloadMortar.uc">
+      <SubType>Content</SubType>
+    </Content>
     <Content Include="Src\HeavyGranadeLaunchers\Classes\X2DownloadableContentInfo_HeavyGranadeLaunchers.uc" />
     <Content Include="Src\HeavyGranadeLaunchers\Classes\X2Item_HeavyGrenadeLaunchers.uc">
       <SubType>Content</SubType>
